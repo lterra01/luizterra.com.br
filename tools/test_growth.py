@@ -27,7 +27,7 @@ class GrowthTests(unittest.TestCase):
             text = build.render_resource(lang)
             doc = Document(text)
             self.assertEqual(text.count("<h1>"), 1)
-            self.assertNotIn("ebook-introduction", text)
+            self.assertNotIn("mini-expert-introduction", text)
             self.assertNotIn('type="email"', text)
             self.assertNotIn('type="file"', text)
             self.assertEqual(text.count('data-cx-track="'), 6)

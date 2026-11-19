@@ -26,7 +26,7 @@ class CommercePagesTests(unittest.TestCase):
                 self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
                 self.assertIn(("link", {"rel": "canonical", "href": BASE + "/" + prefix + path}), page.tags)
                 self.assertNotIn("noindex", text)
-                self.assertNotIn('id="ebook-introduction"', text)
+                self.assertNotIn('id="mini-expert-introduction"', text)
                 self.assertIn(BASE + "/" + prefix + path, urls)
                 self.assertEqual(len([a for t, a in page.tags if t == "link" and a.get("hreflang")]), 4)
             service_page = Page((ROOT / prefix / FIVERR["path"] / "index.html").read_text(encoding="utf-8"))

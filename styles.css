@@ -1113,11 +1113,11 @@ button.button {
   transform: translateY(0);
 }
 
-body:has(> .ebook-announcement) {
+body:has(> .offer-announcement) {
   padding-bottom: 90px;
 }
 
-.ebook-announcement {
+.offer-announcement {
   position: fixed;
   z-index: 55;
   inset: auto 0 0;
@@ -1126,7 +1126,7 @@ body:has(> .ebook-announcement) {
   color: #14221f;
 }
 
-.ebook-announcement > a {
+.offer-announcement > a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
@@ -1137,28 +1137,34 @@ body:has(> .ebook-announcement) {
   padding: 12px 24px;
 }
 
-.ebook-announcement-copy small,
-.ebook-announcement-copy strong {
+.offer-announcement-copy small,
+.offer-announcement-copy strong {
   display: block;
 }
 
-.ebook-announcement-copy small {
+.offer-announcement-copy small {
   color: #46635b;
   font-size: 10px;
   font-weight: 700;
 }
 
-.ebook-announcement-copy strong {
+.offer-announcement-copy strong {
   font-size: 14px;
 }
 
-.ebook-announcement-price {
+.offer-announcement-price {
   white-space: nowrap;
   font-size: 24px;
   font-weight: 700;
 }
 
-.ebook-announcement-action {
+.offer-announcement-price small,
+.offer-modal-price small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.offer-announcement-action {
   padding: 10px 16px;
   background: #102d2a;
   color: #fff;
@@ -1166,14 +1172,14 @@ body:has(> .ebook-announcement) {
   font-weight: 600;
 }
 
-.ebook-announcement a:focus-visible,
-.ebook-modal :focus-visible,
+.offer-announcement a:focus-visible,
+.offer-modal :focus-visible,
 .ebook-main :focus-visible {
   outline: 3px solid #e88266;
   outline-offset: 4px;
 }
 
-.ebook-modal {
+.offer-modal {
   width: min(520px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   padding: 36px;
@@ -1185,59 +1191,71 @@ body:has(> .ebook-announcement) {
   box-shadow: 0 24px 100px #0007;
 }
 
-.ebook-modal:not([open]) {
+.offer-modal:not([open]) {
   display: none;
 }
 
-.ebook-modal::backdrop {
+.offer-modal::backdrop {
   background: rgba(4, 13, 19, 0.72);
 }
 
-.ebook-modal img {
-  display: block;
-  width: 116px;
-  height: 116px;
-  margin-bottom: 20px;
+.offer-modal-heading {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding-right: 22px;
+  margin-bottom: 16px;
 }
 
-.ebook-modal .eyebrow,
+.offer-modal-heading img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.offer-modal .eyebrow,
 .ebook-paper .eyebrow {
   color: #14685e;
 }
 
-.ebook-modal h2 {
-  margin: 10px 0 12px;
-  font-size: 30px;
-  line-height: 1.15;
+.offer-modal h2 {
+  margin: 6px 0 0;
+  font-size: 26px;
+  line-height: 1.18;
 }
 
-.ebook-modal p {
+.offer-modal p {
+  margin: 0;
   font-size: 14px;
 }
 
-.ebook-modal > .eyebrow {
-  max-width: calc(100% - 44px);
+.offer-modal .eyebrow {
   font-size: 11px;
   line-height: 1.5;
 }
 
-.ebook-modal .ebook-modal-price {
+.offer-modal .offer-modal-price {
+  margin-top: 16px;
   font-size: 27px;
   font-weight: 700;
+  line-height: 1.3;
 }
 
-.ebook-modal-price small {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
+.offer-modal .offer-modal-bonus {
+  margin: 4px 0 18px;
+  color: #31594f;
+  font-size: 13px;
 }
 
-.ebook-modal .button {
+.offer-modal .button {
   width: 100%;
   color: #071c19;
+  gap: 6px;
 }
 
-.ebook-modal-close {
+.offer-modal-close {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -1251,7 +1269,7 @@ body:has(> .ebook-announcement) {
   cursor: pointer;
 }
 
-.ebook-continue {
+.offer-continue {
   display: block;
   margin: 16px auto 0;
   padding: 8px;
@@ -1298,12 +1316,6 @@ body:has(> .ebook-announcement) {
 .ebook-related { padding-top: 38px; }
 .ebook-related .ebook-catalog-inner { margin-bottom: 28px; }
 .ebook-related .ebook-catalog-inner > h2 { font-size: 30px; line-height: 1.2; margin: 10px 0 14px; }
-.ebook-collection-modal { width: min(640px, calc(100% - 32px)); }
-.ebook-modal-books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 12px; }
-.ebook-modal-books a { color: #14221f; min-width: 0; text-decoration: none; }
-.ebook-modal-books a:hover span { text-decoration: underline; }
-.ebook-modal-books img { width: 100%; height: auto; aspect-ratio: 1; margin: 0 0 8px; object-fit: contain; }
-.ebook-modal-books span { display: block; font-size: 12px; line-height: 1.3; min-height: 3.9em; }
 
 @media (max-width: 900px) {
   .ebook-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1316,9 +1328,6 @@ body:has(> .ebook-announcement) {
   .ebook-catalog-heading { padding-top: 28px; }
   .ebook-catalog-heading h1 { font-size: 36px; }
   .ebook-product h2 { min-height: 0; }
-  .ebook-collection-modal .ebook-modal-books img { width: 100%; height: auto; margin-bottom: 8px; }
-  .ebook-collection-modal .ebook-modal-books { gap: 8px; }
-  .ebook-collection-modal .ebook-modal-books span { font-size: 11px; }
 }
 
 .mini-expert-landing { background: #fff; color: #14221f; }
@@ -1864,34 +1873,39 @@ body:has(> .ebook-announcement) {
     margin-bottom: 14px;
   }
 
-  .ebook-announcement > a {
+  .offer-announcement > a {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px;
     padding-inline: 18px;
   }
 
-  .ebook-announcement-price,
-  .ebook-announcement-copy small {
+  .offer-announcement-price,
+  .offer-announcement-copy small {
     display: none;
   }
 
-  .ebook-announcement-copy strong {
-    font-size: 11px;
+  .offer-announcement-copy strong {
+    font-size: 12px;
     line-height: 1.5;
   }
 
-  .ebook-announcement-action {
+  .offer-announcement-action {
     padding: 10px;
     font-size: 11px;
   }
 
-  .ebook-modal {
-    padding: 26px;
+  .offer-modal {
+    padding: 20px;
   }
 
-  .ebook-modal img {
-    width: 90px;
-    height: 90px;
+  .offer-modal-heading {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 38px;
+  }
+
+  .offer-modal h2 {
+    font-size: 21px;
   }
 }
 

@@ -19,8 +19,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 from article_library import ARTICLE_LEADS, ARTICLE_UPDATES, NEW_ARTICLES, RELATED_OVERRIDES, SEO_OVERRIDES, SEO_UPDATE_DATES
 from content_hub import ARTICLE_TAG_LABELS, CLUSTER_GUIDANCE, EXECUTIVE_BIO, TOPICS, TOPIC_BY_SLUG, UI
 from ebook_content import EBOOK, EBOOK_COPY
-from ebook_catalog import EBOOKS, COLLECTION_COPY, COLLECTION_ID, COLLECTION_PATH, BOOK_TITLES, DELIVERY_LANGUAGES, COLLECTION_AD_ID, COLLECTION_SESSION_KEY
-from mini_expert_content import MINI_EXPERT, MINI_EXPERT_COPY
+from ebook_catalog import EBOOKS, COLLECTION_COPY, COLLECTION_ID, COLLECTION_PATH, BOOK_TITLES, DELIVERY_LANGUAGES
+from mini_expert_content import MINI_EXPERT, MINI_EXPERT_COPY, MINI_EXPERT_PROMOTION
 from commerce_content import FIVERR, FIVERR_COPY, BONUS_PATH, BONUS_COPY
 from growth_content import GROWTH_PATH, GROWTH_MODIFIED, GROWTH_COPY, PDF_COPY, TRACKS, TRACK_BY_BOOK, article_track
 
@@ -1660,27 +1660,31 @@ def render_resource(lang: str) -> str:
 '''
 
 
-def ebook_promotion(lang: str) -> str:
-    c = COLLECTION_COPY[lang]
-    path = lang_url(lang, COLLECTION_PATH)
-    covers = "".join(f'<a href="{path}#{book["id"]}" data-ebook-placement="introduction" data-ebook-id="{book["id"]}" data-ebook-title="{esc(book["name"])}" data-hotmart-product-id="{book["hotmart_id"]}"><img {ebook_cover_attributes(book, "introduction")} width="1254" height="1254" loading="lazy" alt="{esc(BOOK_TITLES[book["id"]][lang])} - Luiz Terra" /><span>{esc(BOOK_TITLES[book["id"]][lang])}</span></a>' for book in EBOOKS)
+def mini_expert_promotion(lang: str) -> str:
+    c = MINI_EXPERT_COPY[lang]
+    promo = MINI_EXPERT_PROMOTION[lang]
+    path = lang_url(lang, MINI_EXPERT["path"])
+    identity = f'data-mini-expert-id="{MINI_EXPERT["id"]}" data-mini-expert-title="{esc(MINI_EXPERT["name"])}" data-hotmart-product-id="{MINI_EXPERT["hotmart_id"]}"'
+    price = f'{MINI_EXPERT["price_label"]} <small>{esc(c["month"])}</small>'
     return f"""
-    <aside class="ebook-announcement" aria-label="{esc(c['label'])}" data-ebook-collection-id="{COLLECTION_ID}">
-      <a href="{path}" data-ebook-placement="announcement">
-        <span class="ebook-announcement-copy"><small>{esc(c['label'])}</small><strong>{esc(c['bar'])}</strong></span>
-        <span class="ebook-announcement-price">{EBOOK['price_label']} <small>{esc(c['each'])}</small></span>
-        <span class="ebook-announcement-action">{esc(c['collection'])}<span aria-hidden="true"> &#8594;</span></span>
+    <aside class="offer-announcement" aria-label="{esc(c['heading'])}" {identity}>
+      <a href="{path}" data-mini-expert-link="announcement">
+        <span class="offer-announcement-copy"><small>{esc(c['label'])}</small><strong>{esc(c['heading'])}</strong></span>
+        <span class="offer-announcement-price">{price}</span>
+        <span class="offer-announcement-action">{esc(c['discover'])}<span aria-hidden="true"> &#8594;</span></span>
       </a>
     </aside>
-    <dialog class="ebook-modal ebook-collection-modal" id="ebook-introduction" aria-labelledby="ebook-introduction-title" aria-describedby="ebook-introduction-description" data-ebook-collection-id="{COLLECTION_ID}" data-ebook-ad-id="{COLLECTION_AD_ID}" data-ebook-session-key="{COLLECTION_SESSION_KEY}">
-      <button type="button" class="ebook-modal-close" data-ebook-close="close_icon" aria-label="{esc(c['close'])}" title="{esc(c['close'])}" autofocus>&times;</button>
-      <p class="eyebrow">{esc(c['label'])}</p>
-      <h2 id="ebook-introduction-title">{esc(c['modal_title'])}</h2>
-      <p id="ebook-introduction-description">{esc(c['modal_text'])}</p>
-      <div class="ebook-modal-books">{covers}</div>
-      <p class="ebook-modal-price">{EBOOK['price_label']} <small>{esc(c['each'])}</small></p>
-      <a class="button primary" href="{path}" data-ebook-placement="introduction">{esc(c['collection'])}</a>
-      <button class="ebook-continue" type="button" data-ebook-close="continue_button">{esc(c['continue'])}</button>
+    <dialog class="offer-modal" id="mini-expert-introduction" aria-labelledby="mini-expert-introduction-title" aria-describedby="mini-expert-introduction-description" {identity}>
+      <button type="button" class="offer-modal-close" data-offer-close="close_icon" aria-label="{esc(promo['close'])}" title="{esc(promo['close'])}" autofocus>&times;</button>
+      <div class="offer-modal-heading">
+        <img src="{MINI_EXPERT['cover']}" width="1080" height="1080" alt="" loading="lazy" />
+        <div><p class="eyebrow">{esc(c['label'])}</p><h2 id="mini-expert-introduction-title">{esc(c['heading'])}</h2></div>
+      </div>
+      <p id="mini-expert-introduction-description">{esc(promo['summary'])}</p>
+      <p class="offer-modal-price">{price}</p>
+      <p class="offer-modal-bonus">{esc(promo['bonus'])}</p>
+      <a class="button primary" href="{path}" data-mini-expert-link="introduction">{esc(c['discover'])} <span aria-hidden="true">&#8594;</span></a>
+      <button class="offer-continue" type="button" data-offer-close="continue_button">{esc(promo['continue'])}</button>
     </dialog>"""
 
 
@@ -1700,7 +1704,7 @@ def footer(lang: str, promote: bool = True) -> str:
         <a href="{lang_url(lang, FIVERR['path'])}" data-fiverr-link="footer">{esc(FIVERR_COPY[lang]['discover'])}</a>
         <a href="{lang_url(lang, BONUS_PATH)}" data-bonus-link="footer">{esc(BONUS_COPY[lang]['cta'])}</a>
       </div>
-    </footer>{ebook_promotion(lang) if promote else ''}"""
+    </footer>{mini_expert_promotion(lang) if promote else ''}"""
 
 
 def render_home(lang: str) -> str:
@@ -2852,8 +2856,7 @@ The initial authority collection was developed editorially for the requested sea
 - Every existing product includes Portuguese, English and Spanish PDFs at the unchanged R$ 9.99 price. The original Portuguese files were preserved; the six translated files were added and read back from Hotmart on 29 October 2026.
 - First-book detailed copy: `tools/ebook_content.py`; catalog facts, copy and Hotmart IDs: `tools/ebook_catalog.py`. Rebuild with `tools/build_static_site.py`.
 - The public site contains promotional images only. Do not add the paid PDF or editable manuscript to this repository.
-- Existing pages include a persistent announcement and a dismissible native dialog shown once per browser session. Blocked session storage disables the dialog, not the announcement.
-- GA4 `G-68E95X4DZT` receives `ebook_introduction_view`, `ebook_offer_continue`, `ebook_site_continue`, `ebook_landing_view`, `ebook_catalog_view`, `ebook_product_view`, `ebook_landing_click` and `ebook_checkout_click`. Product interactions supply their own ID and title; collection exposure supplies only the collection ID. These are not paid purchases. Localhost does not send Analytics events.
+- GA4 `G-68E95X4DZT` receives `ebook_landing_view`, `ebook_catalog_view`, `ebook_product_view`, `ebook_landing_click` and `ebook_checkout_click`. Product interactions supply their own ID and title; collection exposure supplies only the collection ID. These are not paid purchases. Localhost does not send Analytics events.
 - Authenticated server-side purchase/refund receiver: `integrations/hotmart-ga4/`. Deployment, secrets, validation and financial limitations are documented there; code availability alone does not mean it is activated. See `docs/EBOOK_ANALYTICS.md` and `docs/GA4_REPORTS.md` for reporting definitions.
 - Verified checkout links and promotional covers are in the catalog. Recheck Hotmart before changing price, refund period or delivery claims. Paid files must remain outside this public repository.
 
@@ -2863,6 +2866,8 @@ The initial authority collection was developed editorially for the requested sea
 - Canonical offer and localized copy: `tools/mini_expert_content.py`. Verified on 27 October 2026: Hotmart product `8822826`, active sales, individual monthly plan at R$ 199.90 until cancelled, 7-day refund period.
 - The service is in Portuguese, accessed through Hotmart. It is not an eBook, is not included with an eBook purchase and does not include human consulting or automatic integrations. AI responses require verification; submit only authorised aggregated or anonymised data.
 - Featured on the home pages and eBook collection; linked from every footer. Public promotional cover only; no private agent instructions or knowledge files are published.
+- The first-session dialog and sticky footer announcement on the home and editorial pages both lead to the localized Mini Expert page. Blocked session storage disables the dialog, not the announcement.
+- `mini_expert_introduction_view` and `mini_expert_site_continue` measure the introduction separately from the eBook catalog. `mini_expert_landing_click` identifies the dialog or announcement by placement.
 - GA4 intent events use `mini_expert_landing_view`, `mini_expert_product_view`, `mini_expert_landing_click` and `mini_expert_checkout_click`, separate from `ebook_*`. No purchase is emitted by the website. The financial allowlist follows released eBooks only; subscription purchases and renewals are not yet connected to GA4.
 - Rebuild with `tools/build_static_site.py`. Rollback this addition through a dedicated Git revert and republish GitHub Pages; do not delete financial events or change the existing receiver.
 

@@ -15,6 +15,27 @@ MINI_EXPERT = {
     "modified": "2026-10-29",
 }
 
+MINI_EXPERT_PROMOTION = {
+    "pt": {
+        "summary": "Use um assistente de IA para conferir cálculos de atendimento, interpretar indicadores e definir as próximas ações da equipe.",
+        "bonus": "Na primeira assinatura aprovada, escolha 2 eBooks de bônus.",
+        "continue": "Continuar no site",
+        "close": "Fechar oferta",
+    },
+    "en": {
+        "summary": "Check customer service calculations, interpret metrics and plan your team's next steps with a Portuguese-language AI assistant.",
+        "bonus": "Choose 2 bonus eBooks after your first approved subscription payment.",
+        "continue": "Continue to the site",
+        "close": "Close offer",
+    },
+    "es": {
+        "summary": "Verifique cálculos de atención, interprete indicadores y defina las próximas acciones del equipo con un asistente de IA en portugués.",
+        "bonus": "Elija 2 eBooks de regalo tras el primer pago aprobado de la suscripción.",
+        "continue": "Continuar en el sitio",
+        "close": "Cerrar oferta",
+    },
+}
+
 MINI_EXPERT_COPY = {
     "pt": {
         "title": "Mini Expert de Indicadores de Atendimento | Luiz Terra",

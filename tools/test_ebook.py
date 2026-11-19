@@ -8,8 +8,9 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from ebook_content import EBOOK, EBOOK_COPY
-from ebook_catalog import EBOOKS, COLLECTION_PATH, COLLECTION_ID, COLLECTION_AD_ID, COLLECTION_SESSION_KEY
+from ebook_catalog import EBOOKS, COLLECTION_PATH
 from ebook_launches import released_additions
+from mini_expert_content import MINI_EXPERT
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.luizterra.com.br"
@@ -51,7 +52,7 @@ class EbookTests(unittest.TestCase):
                 body = next(attrs for tag, attrs in page.tags if tag == "body")
                 self.assertEqual(body.get("data-ebook-id"), EBOOK["id"])
                 self.assertEqual(body.get("data-ebook-title"), EBOOK["name"])
-                self.assertNotIn('id="ebook-introduction"', text)
+                self.assertNotIn('id="mini-expert-introduction"', text)
                 self.assertNotIn("noindex", text)
                 self.assertIn(EBOOK_COPY[lang]["buy"], text)
                 checkout_links = [a for t, a in page.tags if t == "a" and "data-ebook-checkout" in a]
@@ -73,17 +74,21 @@ class EbookTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 text = path.read_text(encoding="utf-8")
                 page = Page(text)
-                is_sales_page = any(tag == "body" and any(name in attrs.get("class", "").split() for name in ("ebook-landing", "ebook-catalog", "mini-expert-landing")) for tag, attrs in page.tags)
-                is_free_resource = any("data-cx-resource" in attrs for _, attrs in page.tags)
-                if is_free_resource:
-                    self.assertNotIn('id="ebook-introduction"', text)
-                elif not is_sales_page:
-                    self.assertEqual(text.count('id="ebook-introduction"'), 1)
-                    self.assertIn('class="ebook-announcement"', text)
-                    modal = next(attrs for tag, attrs in page.tags if attrs.get("id") == "ebook-introduction")
-                    self.assertEqual(modal.get("data-ebook-collection-id"), COLLECTION_ID)
-                    self.assertEqual(modal.get("data-ebook-ad-id"), COLLECTION_AD_ID)
-                    self.assertEqual(modal.get("data-ebook-session-key"), COLLECTION_SESSION_KEY)
+                parts = path.relative_to(ROOT).parts
+                prefix = parts[0] + "/" if parts[0] in ("pt", "es") else ""
+                section = parts[int(bool(prefix))]
+                promote = section in ("index.html", "en", "executive-bio", "insights", "topics")
+                self.assertNotIn('id="ebook-introduction"', text)
+                self.assertEqual(text.count('id="mini-expert-introduction"'), int(promote))
+                self.assertEqual(text.count('class="offer-announcement"'), int(promote))
+                if promote:
+                    modal = next(attrs for tag, attrs in page.tags if tag == "dialog" and attrs.get("id") == "mini-expert-introduction")
+                    self.assertEqual(modal["data-mini-expert-id"], MINI_EXPERT["id"])
+                    self.assertEqual(modal["data-hotmart-product-id"], MINI_EXPERT["hotmart_id"])
+                    links = [attrs for tag, attrs in page.tags if tag == "a" and attrs.get("data-mini-expert-link") in ("introduction", "announcement")]
+                    self.assertCountEqual([attrs["data-mini-expert-link"] for attrs in links], ["introduction", "announcement"])
+                    self.assertTrue(all(attrs["href"] == "/" + prefix + MINI_EXPERT["path"] for attrs in links))
+                    self.assertTrue(any(tag == "a" and attrs.get("href") == "/" + prefix + COLLECTION_PATH for tag, attrs in page.tags))
                 for tag, attrs in page.tags:
                     if tag not in ("a", "img", "script", "link"):
                         continue

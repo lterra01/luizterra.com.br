@@ -17,6 +17,12 @@ Acesso autenticado: Google Analytics > Relatorios > Luiz Terra - Performance > A
 
 Os proximos eBooks devem reutilizar os nomes de eventos e informar seu proprio `ebook_id`, `ebook_title` e ID Hotmart no catalogo `tools/ebook_catalog.py`. O JavaScript resolve o produto mais proximo; a colecao usa `ebook_collection_id`, sem atribuir outros produtos ao CX na Operacao.
 
+### Oferta de entrada e faixa do Mini Expert
+
+- A oferta de entrada e a faixa do rodape agora promovem o Mini Expert. Os eventos `ebook_introduction_view`, `ebook_offer_continue` e `ebook_site_continue` ficam no historico da oferta anterior. Catalogo, paginas e cliques de checkout dos eBooks mantem a medicao existente.
+- `mini_expert_introduction_view` registra a abertura do dialogo; `mini_expert_site_continue` registra o fechamento sem selecionar a oferta. O evento existente `mini_expert_landing_click` distingue dialogo (`placement=introduction`) e faixa (`placement=announcement`).
+- Esses eventos medem interesse, nao assinatura ou receita. Nenhum relatorio, filtro, evento principal ou configuracao do GA4 foi alterado.
+
 ## 04 eBooks - Compras e receita
 
 - ID do relatorio: `16208361514`. Modelo: Compras de e-commerce. Salvo e adicionado a colecao publicada em 26/10/2026.

@@ -26,7 +26,7 @@ class MiniExpertTests(unittest.TestCase):
                 self.assertIn(("link", {"rel": "canonical", "href": BASE + "/" + route}), page.tags)
                 self.assertEqual(sum(t == "h1" for t, _ in page.tags), 1)
                 self.assertNotIn("noindex", text)
-                self.assertNotIn('id="ebook-introduction"', text)
+                self.assertNotIn('id="mini-expert-introduction"', text)
                 self.assertIn(MINI_EXPERT_COPY[lang]["terms"], text)
                 self.assertIn(MINI_EXPERT_COPY[lang]["privacy"], text)
                 self.assertIn(MINI_EXPERT_COPY[lang]["limits"], text)

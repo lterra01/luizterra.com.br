@@ -140,12 +140,6 @@ copyLinkButtons.forEach((button) => {
 
 window.luizTerraInsights = insightArticles;
 
-const ebookIntroduction = document.querySelector("#ebook-introduction");
-const ebookSessionKey = ebookIntroduction?.dataset.ebookSessionKey || "luiz-terra-ebook-cx-v1-introduced";
-const ebookAdId = ebookIntroduction?.dataset.ebookAdId || "cx_na_operacao_launch_v1";
-let ebookIntroductionShown = false;
-let ebookDecisionRecorded = false;
-
 const ebookIdentity = (element) => {
   const product = element?.closest("[data-ebook-id]");
   if (!product?.dataset.ebookId) {
@@ -161,65 +155,31 @@ const ebookIdentity = (element) => {
   };
 };
 
-const recordEbookEvent = (eventName, placement, parameters = {}, element = ebookIntroduction) => {
+const recordEbookEvent = (eventName, placement, element) => {
   if (typeof window.location.hostname === "string" && !["www.luizterra.com.br", "luizterra.com.br"].includes(window.location.hostname)) return;
   if (typeof window.gtag === "function") {
     window.gtag("event", eventName, {
       send_to: "G-68E95X4DZT",
       ...ebookIdentity(element),
       placement,
-      ...parameters,
     });
   }
 };
 
-const recordEbookDecision = (choice, method, parameters = {}, element = ebookIntroduction) => {
-  if (!ebookIntroductionShown || ebookDecisionRecorded) return;
-  ebookDecisionRecorded = true;
-  recordEbookEvent(choice === "offer" ? "ebook_offer_continue" : "ebook_site_continue", "introduction", {
-    ebook_ad_id: ebookAdId,
-    interaction_method: method,
-    ...parameters,
-  }, element);
-};
-
 document.querySelectorAll("[data-ebook-placement]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (link.dataset.ebookPlacement === "introduction" && ebookIntroduction?.open) {
-      const sameTabClick = event.button === 0 && !event.ctrlKey && !event.metaKey &&
-        !event.shiftKey && !event.altKey && link.target !== "_blank";
-      if (sameTabClick && typeof window.gtag === "function") {
-        event.preventDefault();
-        let navigated = false;
-        const continueToOffer = () => {
-          if (navigated) return;
-          navigated = true;
-          window.location.assign(link.href);
-        };
-        // Keep navigation working even when Analytics is delayed or blocked.
-        window.setTimeout(continueToOffer, 700);
-        recordEbookDecision("offer", "offer_button", { event_callback: continueToOffer, event_timeout: 600 }, link);
-      } else {
-        recordEbookDecision("offer", "offer_button", {}, link);
-      }
-      ebookIntroduction.close();
-    }
-    recordEbookEvent("ebook_landing_click", link.dataset.ebookPlacement, {}, link);
-  });
+  link.addEventListener("click", () => recordEbookEvent("ebook_landing_click", link.dataset.ebookPlacement, link));
 });
 
 document.querySelectorAll("[data-ebook-checkout]").forEach((link) => {
-  link.addEventListener("click", () => {
-    recordEbookEvent("ebook_checkout_click", link.dataset.ebookCheckout, {}, link);
-  });
+  link.addEventListener("click", () => recordEbookEvent("ebook_checkout_click", link.dataset.ebookCheckout, link));
 });
 
 const ebookLanding = document.querySelector("body.ebook-landing[data-ebook-id]");
-if (ebookLanding) recordEbookEvent("ebook_landing_view", "landing", {}, ebookLanding);
+if (ebookLanding) recordEbookEvent("ebook_landing_view", "landing", ebookLanding);
 const ebookCatalog = document.querySelector("body.ebook-catalog[data-ebook-collection-id]");
-if (ebookCatalog) recordEbookEvent("ebook_catalog_view", "catalog", {}, ebookCatalog);
+if (ebookCatalog) recordEbookEvent("ebook_catalog_view", "catalog", ebookCatalog);
 
-const recordMiniExpertEvent = (name, placement, element) => {
+const recordMiniExpertEvent = (name, placement, element, parameters = {}) => {
   if (!["www.luizterra.com.br", "luizterra.com.br"].includes(window.location.hostname)) return;
   const product = element?.closest("[data-mini-expert-id]");
   if (!product?.dataset.miniExpertId || typeof window.gtag !== "function") return;
@@ -232,6 +192,7 @@ const recordMiniExpertEvent = (name, placement, element) => {
     item_category: "AI assistant",
     billing_period: "monthly",
     placement,
+    ...parameters,
   });
 };
 
@@ -352,59 +313,74 @@ if ("IntersectionObserver" in window) {
     entries.forEach((entry) => {
       if (!entry.isIntersecting || entry.intersectionRatio < 0.5 || viewedProducts.has(entry.target)) return;
       viewedProducts.add(entry.target);
-      recordEbookEvent("ebook_product_view", entry.target.dataset.productPlacement || (ebookCatalog ? "catalog" : "related"), {}, entry.target);
+      recordEbookEvent("ebook_product_view", entry.target.dataset.productPlacement || (ebookCatalog ? "catalog" : "related"), entry.target);
       productObserver.unobserve(entry.target);
     });
   }, { threshold: 0.5 });
   document.querySelectorAll("[data-ebook-product]").forEach((product) => productObserver.observe(product));
 }
 
-if (typeof HTMLDialogElement !== "undefined" && ebookIntroduction instanceof HTMLDialogElement) {
+const miniExpertIntroduction = document.querySelector("#mini-expert-introduction");
+if (typeof HTMLDialogElement !== "undefined" && miniExpertIntroduction instanceof HTMLDialogElement) {
+  const sessionKey = "luiz-terra-mini-expert-introduced-v1";
+  let shown = false;
+  let decided = false;
+
   const rememberIntroduction = () => {
     try {
-      sessionStorage.setItem(ebookSessionKey, "1");
+      sessionStorage.setItem(sessionKey, "1");
     } catch {
       // The announcement remains available when session storage is blocked.
     }
   };
 
-  ebookIntroduction.querySelectorAll("[data-ebook-close]").forEach((button) => {
+  const continueToSite = (method) => {
+    if (!shown || decided) return;
+    decided = true;
+    recordMiniExpertEvent("mini_expert_site_continue", "introduction", miniExpertIntroduction, {
+      interaction_method: method,
+    });
+  };
+
+  miniExpertIntroduction.querySelector("[data-mini-expert-link='introduction']").addEventListener("click", () => {
+    decided = true;
+    miniExpertIntroduction.close();
+  });
+
+  miniExpertIntroduction.querySelectorAll("[data-offer-close]").forEach((button) => {
     button.addEventListener("click", () => {
-      recordEbookDecision("site", button.dataset.ebookClose);
-      ebookIntroduction.close();
+      continueToSite(button.dataset.offerClose);
+      miniExpertIntroduction.close();
     });
   });
 
-  ebookIntroduction.addEventListener("cancel", () => recordEbookDecision("site", "escape"));
-  ebookIntroduction.addEventListener("click", (event) => {
-    const bounds = ebookIntroduction.getBoundingClientRect();
-    if (event.target === ebookIntroduction &&
+  miniExpertIntroduction.addEventListener("cancel", () => continueToSite("escape"));
+  miniExpertIntroduction.addEventListener("click", (event) => {
+    const bounds = miniExpertIntroduction.getBoundingClientRect();
+    if (event.target === miniExpertIntroduction &&
         (event.clientX < bounds.left || event.clientX > bounds.right ||
          event.clientY < bounds.top || event.clientY > bounds.bottom)) {
-      recordEbookDecision("site", "backdrop");
-      ebookIntroduction.close();
+      continueToSite("backdrop");
+      miniExpertIntroduction.close();
     }
   });
-  ebookIntroduction.addEventListener("close", () => {
-    recordEbookDecision("site", "other_close");
-    rememberIntroduction();
-  });
+  miniExpertIntroduction.addEventListener("close", () => continueToSite("other_close"));
 
   let alreadyIntroduced = false;
   try {
-    alreadyIntroduced = sessionStorage.getItem(ebookSessionKey) === "1";
+    alreadyIntroduced = sessionStorage.getItem(sessionKey) === "1";
   } catch {
     alreadyIntroduced = true;
   }
 
-  if (!alreadyIntroduced && typeof ebookIntroduction.showModal === "function") {
+  if (!alreadyIntroduced && typeof miniExpertIntroduction.showModal === "function") {
     window.setTimeout(() => {
       if (document.visibilityState === "visible" && !document.querySelector("dialog[open]") &&
           !document.body.classList.contains("nav-open") && !isEditableTarget(document.activeElement)) {
-        ebookIntroduction.showModal();
-        ebookIntroductionShown = true;
+        miniExpertIntroduction.showModal();
+        shown = true;
         rememberIntroduction();
-        recordEbookEvent("ebook_introduction_view", "first_session_entry", { ebook_ad_id: ebookAdId });
+        recordMiniExpertEvent("mini_expert_introduction_view", "introduction", miniExpertIntroduction);
       }
     }, 1800);
   }

@@ -78,7 +78,7 @@ class SeoTests(unittest.TestCase):
             self.assertLess(source.with_name(f"{source.stem}-320.webp").stat().st_size, source.stat().st_size / 3)
 
     def test_all_promotional_covers_have_responsive_candidates(self):
-        for route in ("pt/", "pt/ebooks/", "pt/bonus/", "pt/" + EBOOKS[0]["path"]):
+        for route in ("pt/ebooks/", "pt/bonus/", "pt/" + EBOOKS[0]["path"]):
             page = Document((ROOT / route / "index.html").read_text(encoding="utf-8"))
             covers = [attrs for tag, attrs in page.tags if tag == "img" and attrs.get("src", "").startswith("/public/ebooks/")]
             self.assertTrue(covers)
