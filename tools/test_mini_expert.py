@@ -5,11 +5,24 @@ import hashlib
 import unittest
 from xml.etree import ElementTree as ET
 
-from mini_expert_content import MINI_EXPERT, MINI_EXPERT_COPY
+from mini_expert_content import CLUB, MINI_EXPERT, MINI_EXPERT_COPY
 from test_ebook import BASE, ROOT, Page
 
 
 class MiniExpertTests(unittest.TestCase):
+    def test_club_is_independent_and_example_has_a_static_fallback(self):
+        for prefix in ("", "pt/", "es/"):
+            for route in ("", "ebooks/", MINI_EXPERT["path"]):
+                text = (ROOT / prefix / route / "index.html").read_text(encoding="utf-8")
+                links = [a for t, a in Page(text).tags if t == "a" and a.get("href") == CLUB["url"]]
+                self.assertEqual(len(links), 2 if not route else 1)
+                self.assertFalse(any(k.startswith(("data-mini-expert", "data-ebook")) for a in links for k in a))
+                self.assertIn(CLUB["price_label"], text)
+                self.assertEqual(text.count('id="call-mix"'), int(route == MINI_EXPERT["path"]))
+                if route == MINI_EXPERT["path"]:
+                    self.assertIn("4 min 36 s", text)
+                    self.assertLess(text.index('id="call-mix"'), text.index('data-mini-expert-checkout="offer"'))
+
     def test_content_versioned_assets(self):
         for route in ("pt/", "pt/ebooks/", "pt/" + MINI_EXPERT["path"]):
             page = Page((ROOT / route / "index.html").read_text(encoding="utf-8"))

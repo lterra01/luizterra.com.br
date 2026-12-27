@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="/styles.css?v=73360ac78e18" />
+    <link rel="stylesheet" href="/styles.css?v=dfd0866a408c" />
     <link rel="stylesheet" href="/growth.css?v=91cfe8a45522" />
     <script src="/growth.js?v=8a7986b65bc8" defer></script>
     <script type="application/ld+json">{
@@ -129,7 +129,7 @@
                   "url": "https://www.luizterra.com.br/es/mini-expert/indicadores-de-atendimento/",
                   "name": "Mini Expert de Indicadores de Atención | Luiz Terra",
                   "description": "Asistente de IA de Luiz Terra en portugués para interpretar indicadores, verificar cálculos y organizar acciones. Acceso individual en Hotmart, R$ 199,90/mes.",
-                  "dateModified": "2026-10-29",
+                  "dateModified": "2026-12-27",
                   "inLanguage": "es",
                   "mainEntity": {
                         "@id": "https://www.luizterra.com.br/es/mini-expert/indicadores-de-atendimento/#service"
@@ -139,7 +139,7 @@
                   "@type": "Service",
                   "@id": "https://www.luizterra.com.br/es/mini-expert/indicadores-de-atendimento/#service",
                   "name": "Mini Expert de Indicadores de Atención",
-                  "description": "Un asistente de inteligencia artificial en portugués para supervisores y coordinadores que necesitan interpretar indicadores y preparar la próxima conversación con el equipo.",
+                  "description": "Revise los cálculos antes de la reunión con su equipo. Este asistente de IA en portugués le ayuda a comparar períodos, explicar variaciones y decidir qué investigar.",
                   "url": "https://www.luizterra.com.br/es/mini-expert/indicadores-de-atendimento/",
                   "serviceType": "AI assistant subscription",
                   "image": "https://www.luizterra.com.br/public/products/mini-expert-indicadores.png",
@@ -255,8 +255,25 @@
     </nav>
     <main class="ebook-main mini-expert-main">
       <section class="mini-expert-heading" aria-labelledby="mini-expert-title"><div class="mini-expert-inner">
-        <p class="eyebrow">ASISTENTE DE IA · SUSCRIPCIÓN MENSUAL</p><h1 id="mini-expert-title">Mini Expert de Indicadores de Atención</h1><p class="mini-expert-intro">Verifique los números. Organice las próximas acciones.</p><p>Un asistente de inteligencia artificial en portugués para supervisores y coordinadores que necesitan interpretar indicadores y preparar la próxima conversación con el equipo.</p>
+        <p class="eyebrow">ASISTENTE DE IA · SUSCRIPCIÓN MENSUAL</p><h1 id="mini-expert-title">Mini Expert de Indicadores de Atención</h1><p>Revise los cálculos antes de la reunión con su equipo. Este asistente de IA en portugués le ayuda a comparar períodos, explicar variaciones y decidir qué investigar.</p>
       </div></section>
+      <section class="metric-example" aria-labelledby="example-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">Ejemplo con datos ficticios</p>
+            <h2 id="example-title">¿Cuál es el tiempo medio de atención de las dos colas?</h2>
+            <p>El promedio de 4 y 10 minutos solo da 7 si ambas colas atienden el mismo volumen. Divida el tiempo total de atención entre el número de llamadas atendidas para obtener el promedio global.</p><p>Antes de cambiar la meta, compare los motivos de las llamadas. ¿La cola de 10 minutos recibe casos más complejos?</p>
+          </div>
+          <div class="metric-calculation">
+            <div class="metric-queues">
+              <span>Cola A<strong><span id="calls-a">900</span> × 4 min</strong></span>
+              <span>Cola B<strong><span id="calls-b">100</span> × 10 min</strong></span>
+            </div>
+            <input type="range" id="call-mix" min="0" max="1000" step="50" value="900" aria-label="Llamadas atendidas en la cola A" hidden />
+            <div class="metric-result"><label for="handle-time">Promedio de las 1000 llamadas</label>
+              <output for="call-mix" id="handle-time">4 min 36 s</output></div>
+          </div>
+        </div>
+      </section>
       <section class="mini-expert-offer" aria-label="ASISTENTE DE IA · SUSCRIPCIÓN MENSUAL"><div class="mini-expert-offer-inner">
         <img src="/public/products/mini-expert-indicadores.png" alt="Mini Expert de Indicadores de Atención - Luiz Terra" width="1080" height="1080" fetchpriority="high" />
         <div><p class="mini-expert-price">R$ 199,90 <small>/ mes</small></p><p class="mini-expert-language">Servicio en portugués · acceso por el área de miembros de Hotmart</p>
@@ -264,6 +281,14 @@
           <p class="mini-expert-note">Cobro mensual de R$ 199,90 hasta la cancelación. Suscripción individual, vendida por separado de los eBooks. Plazo de reembolso de 7 días, según las condiciones de la oferta.</p>
         </div>
       </div></section>
+      <section class="club-feature" id="cx-clube" aria-labelledby="club-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">Para empezar · suscripción independiente</p><h2 id="club-title">CX na Operação Clube</h2>
+            <p>Lea los eBooks de CX y haga dos preguntas privadas por ciclo mensual pagado, sin acumulación. Luiz Terra responde por escrito en portugués en un máximo de cinco días hábiles.</p></div>
+          <div><p class="mini-expert-price">R$ 9,99 <small>/ mes</small></p>
+            <a class="button primary" href="https://cxclube.hesanor.com.br/">Conocer el club en portugués <span aria-hidden="true">&#8594;</span></a></div>
+        </div>
+      </section>
       <section class="mini-expert-benefits"><div class="mini-expert-inner"><h2>De la base de cálculo a las prioridades de la operación</h2><div class="mini-expert-benefit-grid"><article><h3>Verifique la base</h3><p>Revise fórmulas, unidades y bases de volumen, abandono, nivel de servicio, tiempo medio de atención y de espera, satisfacción, resolución y pendientes.</p></article><article><h3>Interprete el contexto</h3><p>Compare períodos, consolide resultados con los pesos correctos y separe la evidencia de las hipótesis que requieren investigación.</p></article><article><h3>Prepare la próxima acción</h3><p>Organice un resumen para la reunión, un análisis o hasta tres prioridades de acción, considerando las definiciones y metas que proporcione.</p></article></div></div></section>
       <section class="mini-expert-limits"><div class="mini-expert-inner"><h2>Su contexto sigue siendo esencial</h2><p>Las respuestas son generadas por IA y requieren verificación. El servicio no incluye consultoría humana ni integración automática con sistemas. No garantiza resultados ni mejoras en los indicadores.</p><p>Para analizar archivos, utilice la versión del navegador. Envíe solo datos agregados o anonimizados que tenga autorización para compartir. No envíe datos personales de clientes ni información confidencial.</p></div></section>
       <section class="mini-expert-faq"><div class="mini-expert-inner"><h2>Antes de suscribirse</h2><div class="faq-list ebook-faq"><details><summary>¿Cómo recibo los dos eBooks de regalo?</summary><p>Tras la primera compra aprobada, elija dos de los 6 títulos de CX en la Práctica y solicite la entrega. Cada título incluye español, inglés y portugués. Luiz Terra verifica el pago y entrega manualmente. Un beneficio por cliente, no por renovación, incluso si también contrata la consultoría Fiverr.</p></details><details><summary>¿Es un eBook o una suscripción?</summary><p>Es una suscripción mensual a un asistente de IA, independiente de los eBooks. El plan individual cuesta R$ 199,90 al mes, con cobro hasta la cancelación.</p></details><details><summary>¿Cómo accedo al Mini Expert?</summary><p>El acceso individual se realiza por el área de miembros de Hotmart. Hotmart envía las instrucciones después de la compra. Para trabajar con archivos, utilice la versión del navegador. El servicio es en portugués.</p></details><details><summary>¿Se conecta a los sistemas de mi operación?</summary><p>No incluye integración automática. El análisis utiliza los datos y el contexto que proporcione, sin sustituir la validación de los números ni la decisión de su equipo.</p></details><details><summary>¿Cuál es el plazo de reembolso?</summary><p>La oferta de Hotmart indica un plazo de 7 días. Revise las condiciones de la suscripción y del reembolso en la página de pago antes de completar la compra.</p></details></div><a class="mini-expert-books" href="/es/ebooks/">Conocer los eBooks de CX en la Práctica <span aria-hidden="true">&#8594;</span></a></div></section>
@@ -288,6 +313,6 @@
         <a href="/es/bonus/" data-bonus-link="footer">Elegir mis 2 eBooks</a>
       </div>
     </footer>
-    <script src="/script.js?v=f06b51e986d8"></script>
+    <script src="/script.js?v=0e537d332473"></script>
   </body>
 </html>

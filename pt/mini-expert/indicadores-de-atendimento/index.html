@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=optional" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="/styles.css?v=73360ac78e18" />
+    <link rel="stylesheet" href="/styles.css?v=dfd0866a408c" />
     <link rel="stylesheet" href="/growth.css?v=91cfe8a45522" />
     <script src="/growth.js?v=8a7986b65bc8" defer></script>
     <script type="application/ld+json">{
@@ -129,7 +129,7 @@
                   "url": "https://www.luizterra.com.br/pt/mini-expert/indicadores-de-atendimento/",
                   "name": "Mini Expert de Indicadores de Atendimento | Luiz Terra",
                   "description": "Assistente de IA de Luiz Terra para interpretar indicadores de atendimento, conferir cálculos e organizar ações. Acesso individual na Hotmart, R$ 199,90/mês.",
-                  "dateModified": "2026-10-29",
+                  "dateModified": "2026-12-27",
                   "inLanguage": "pt-BR",
                   "mainEntity": {
                         "@id": "https://www.luizterra.com.br/pt/mini-expert/indicadores-de-atendimento/#service"
@@ -139,7 +139,7 @@
                   "@type": "Service",
                   "@id": "https://www.luizterra.com.br/pt/mini-expert/indicadores-de-atendimento/#service",
                   "name": "Mini Expert de Indicadores de Atendimento",
-                  "description": "Um assistente de inteligência artificial para supervisores e coordenadores que precisam interpretar os indicadores e preparar a próxima conversa com a equipe.",
+                  "description": "Use o assistente de IA para conferir cálculos, comparar períodos e decidir o que investigar antes de mudar uma meta.",
                   "url": "https://www.luizterra.com.br/pt/mini-expert/indicadores-de-atendimento/",
                   "serviceType": "AI assistant subscription",
                   "image": "https://www.luizterra.com.br/public/products/mini-expert-indicadores.png",
@@ -255,8 +255,25 @@
     </nav>
     <main class="ebook-main mini-expert-main">
       <section class="mini-expert-heading" aria-labelledby="mini-expert-title"><div class="mini-expert-inner">
-        <p class="eyebrow">ASSISTENTE DE IA · ASSINATURA MENSAL</p><h1 id="mini-expert-title">Mini Expert de Indicadores de Atendimento</h1><p class="mini-expert-intro">Confira os números. Organize as próximas ações.</p><p>Um assistente de inteligência artificial para supervisores e coordenadores que precisam interpretar os indicadores e preparar a próxima conversa com a equipe.</p>
+        <p class="eyebrow">ASSISTENTE DE IA · ASSINATURA MENSAL</p><h1 id="mini-expert-title">Mini Expert de Indicadores de Atendimento</h1><p>Use o assistente de IA para conferir cálculos, comparar períodos e decidir o que investigar antes de mudar uma meta.</p>
       </div></section>
+      <section class="metric-example" aria-labelledby="example-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">Exemplo com dados fictícios</p>
+            <h2 id="example-title">Qual é o tempo médio das duas filas?</h2>
+            <p>A média de 4 e 10 minutos só dá 7 se as duas filas atenderem o mesmo volume. Para calcular o tempo médio de atendimento (TMA), divida o tempo total pelo número de chamadas atendidas.</p><p>Antes de mudar a meta, compare os motivos das chamadas. A fila de 10 minutos recebe casos mais complexos?</p>
+          </div>
+          <div class="metric-calculation">
+            <div class="metric-queues">
+              <span>Fila A<strong><span id="calls-a">900</span> × 4 min</strong></span>
+              <span>Fila B<strong><span id="calls-b">100</span> × 10 min</strong></span>
+            </div>
+            <input type="range" id="call-mix" min="0" max="1000" step="50" value="900" aria-label="Chamadas atendidas na fila A" hidden />
+            <div class="metric-result"><label for="handle-time">TMA das 1.000 chamadas</label>
+              <output for="call-mix" id="handle-time">4 min 36 s</output></div>
+          </div>
+        </div>
+      </section>
       <section class="mini-expert-offer" aria-label="ASSISTENTE DE IA · ASSINATURA MENSAL"><div class="mini-expert-offer-inner">
         <img src="/public/products/mini-expert-indicadores.png" alt="Mini Expert de Indicadores de Atendimento - Luiz Terra" width="1080" height="1080" fetchpriority="high" />
         <div><p class="mini-expert-price">R$ 199,90 <small>/ mês</small></p><p class="mini-expert-language">Atendimento em português · acesso pela área de membros da Hotmart</p>
@@ -264,6 +281,14 @@
           <p class="mini-expert-note">Cobrança mensal de R$ 199,90 até o cancelamento. Assinatura individual, vendida separadamente dos eBooks. Prazo de reembolso de 7 dias, conforme as condições da oferta.</p>
         </div>
       </div></section>
+      <section class="club-feature" id="cx-clube" aria-labelledby="club-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">Para começar · assinatura independente</p><h2 id="club-title">CX na Operação Clube</h2>
+            <p>Leia os eBooks de CX e envie duas perguntas privadas por ciclo mensal pago, sem acúmulo. Luiz Terra responde por escrito em até cinco dias úteis.</p></div>
+          <div><p class="mini-expert-price">R$ 9,99 <small>/ mês</small></p>
+            <a class="button primary" href="https://cxclube.hesanor.com.br/">Conhecer o Clube <span aria-hidden="true">&#8594;</span></a></div>
+        </div>
+      </section>
       <section class="mini-expert-benefits"><div class="mini-expert-inner"><h2>Da base de cálculo às prioridades da operação</h2><div class="mini-expert-benefit-grid"><article><h3>Confira a base</h3><p>Revise fórmulas, unidades e bases de volume, abandono, nível de serviço, TMA, TME, satisfação, resolução e pendências.</p></article><article><h3>Interprete o contexto</h3><p>Compare períodos, consolide resultados com os pesos corretos e separe evidências das hipóteses que ainda precisam ser investigadas.</p></article><article><h3>Prepare a próxima ação</h3><p>Organize um resumo para a reunião, uma análise ou até três prioridades de ação, considerando as definições e metas que você informar.</p></article></div></div></section>
       <section class="mini-expert-limits"><div class="mini-expert-inner"><h2>Seu contexto continua sendo essencial</h2><p>As respostas são geradas por IA e precisam de conferência. O serviço não inclui consultoria humana nem integração automática com sistemas. Não há promessa de resultado ou de melhoria dos indicadores.</p><p>Para analisar arquivos, use a versão pelo navegador. Envie somente dados agregados ou anonimizados que você tenha autorização para compartilhar. Não envie dados pessoais de clientes ou informações confidenciais.</p></div></section>
       <section class="mini-expert-faq"><div class="mini-expert-inner"><h2>Antes de assinar</h2><div class="faq-list ebook-faq"><details><summary>Como recebo os dois eBooks de bônus?</summary><p>Após a primeira compra aprovada, escolha dois dos 6 títulos de CX na Prática e solicite a entrega. Cada título inclui português, inglês e espanhol. Luiz Terra confere o pagamento e entrega os arquivos manualmente. Um benefício por cliente, não por renovação, mesmo que também contrate a consultoria Fiverr.</p></details><details><summary>É um eBook ou uma assinatura?</summary><p>É uma assinatura mensal de um assistente de IA, independente dos eBooks. O plano individual custa R$ 199,90 por mês, com cobrança até o cancelamento.</p></details><details><summary>Como acesso o Mini Expert?</summary><p>O acesso individual acontece pela área de membros da Hotmart. Após a compra, a Hotmart envia as instruções de acesso. Para trabalhar com arquivos, utilize a versão pelo navegador.</p></details><details><summary>Ele se conecta aos sistemas da minha operação?</summary><p>Não inclui integração automática. A análise utiliza os dados e o contexto que você fornecer, sem substituir a validação dos números e a decisão da sua equipe.</p></details><details><summary>Qual é o prazo de reembolso?</summary><p>O prazo informado na oferta da Hotmart é de 7 dias. Confira as condições da assinatura e de reembolso na página de pagamento antes de concluir a compra.</p></details></div><a class="mini-expert-books" href="/pt/ebooks/">Conhecer os eBooks de CX na Prática <span aria-hidden="true">&#8594;</span></a></div></section>
@@ -288,6 +313,6 @@
         <a href="/pt/bonus/" data-bonus-link="footer">Escolher meus 2 eBooks</a>
       </div>
     </footer>
-    <script src="/script.js?v=f06b51e986d8"></script>
+    <script src="/script.js?v=0e537d332473"></script>
   </body>
 </html>

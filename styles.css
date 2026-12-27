@@ -1269,9 +1269,26 @@ body:has(> .offer-announcement) {
   cursor: pointer;
 }
 
+.club-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 16px;
+  padding: 14px 0;
+  border-block: 1px solid #c8d9d2;
+  font-size: 14px;
+  color: #10574f;
+}
+
+.club-choice small { display: block; color: #405b52; font-size: 12px; }
+.club-choice > span:last-child { font-weight: 600; }
+.club-choice:hover strong { text-decoration: underline; }
+
 .offer-continue {
   display: block;
-  margin: 16px auto 0;
+  margin: 8px auto 0;
   padding: 8px;
   border: 0;
   background: transparent;
@@ -1337,7 +1354,6 @@ body:has(> .offer-announcement) {
 .mini-expert-heading { padding: 32px 0 24px; }
 .mini-expert-heading h1 { max-width: 900px; margin: 16px 0; font-size: 44px; line-height: 1.12; overflow-wrap: break-word; }
 .mini-expert-heading p { max-width: 780px; color: #405b52; }
-.mini-expert-heading .mini-expert-intro { font-size: 22px; color: #14221f; margin-bottom: 12px; }
 .mini-expert-main .eyebrow,
 .mini-expert-feature .eyebrow { color: #14685e; }
 .mini-expert-offer { padding: 12px 0 40px; }
@@ -1351,6 +1367,47 @@ body:has(> .offer-announcement) {
 .mini-expert-limits,
 .mini-expert-faq { padding: 40px 0; border-top: 1px solid #dce5df; }
 .mini-expert-main h2 { font-size: 28px; line-height: 1.2; margin-bottom: 24px; }
+.metric-example { padding: 30px 0; background: #eff6f3; margin-bottom: 16px; }
+.metric-example .mini-expert-inner,
+.club-feature .mini-expert-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.metric-example h2, .club-feature h2 { margin: 8px 0 12px; font-size: 28px; line-height: 1.2; }
+.metric-example p:not(.eyebrow), .club-feature p:not(.eyebrow, .mini-expert-price) { font-size: 15px; margin: 10px 0 0; }
+.metric-example p:last-child { color: #145951; font-weight: 600; }
+.metric-calculation { font-variant-numeric: tabular-nums; }
+.metric-queues, .metric-result { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.metric-queues > span { font-size: 13px; color: #405b52; }
+.metric-queues > span:last-child { text-align: right; }
+.metric-queues strong { display: block; font-size: 19px; color: #14221f; }
+.metric-calculation input {
+  width: 100%;
+  height: 36px;
+  margin: 6px 0;
+  accent-color: #14685e;
+  cursor: pointer;
+}
+.metric-result { border-top: 1px solid #aacbc1; padding-top: 12px; margin-top: 8px; font-size: 14px; }
+.metric-result output { color: #10574f; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.club-feature { scroll-margin-top: 96px; background: #103f3c; color: #fff; padding: 36px 0; }
+.club-feature .mini-expert-inner { grid-template-columns: minmax(0, 680px) auto; justify-content: space-between; }
+.club-feature .eyebrow { color: #85efe0; }
+.club-feature .mini-expert-price { color: #fff; margin: 0 0 12px; }
+.club-feature .button { text-align: center; gap: 14px; background: #80efdd; }
+.club-feature .button:hover { background: #aff9eb; }
+.club-feature .button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (max-width: 790px) {
+  .metric-example .mini-expert-inner, .club-feature .mini-expert-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .metric-example .mini-expert-inner { gap: 0; }
+  .metric-example .mini-expert-inner > div:first-child { display: contents; }
+  .metric-example .metric-calculation { grid-row: 3; margin: 8px 0 12px; }
+  .metric-queues strong { font-size: 16px; }
+  .metric-result output { font-size: 22px; }
+  .club-feature .button { width: 100%; }
+}
 .mini-expert-benefits { background: #f4f7f5; }
 .mini-expert-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .mini-expert-benefit-grid h3 { font-size: 20px; margin-bottom: 12px; }
@@ -1431,7 +1488,6 @@ body:has(> .offer-announcement) {
   .mini-expert-offer-inner,
   .mini-expert-feature-inner { width: calc(100% - 32px); }
   .mini-expert-heading h1 { font-size: 32px; }
-  .mini-expert-heading .mini-expert-intro { font-size: 20px; }
   .mini-expert-offer-inner,
   .mini-expert-feature-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .mini-expert-offer img { width: 220px; height: 220px; }

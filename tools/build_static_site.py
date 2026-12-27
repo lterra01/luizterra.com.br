@@ -20,7 +20,7 @@ from article_library import ARTICLE_LEADS, ARTICLE_UPDATES, NEW_ARTICLES, RELATE
 from content_hub import ARTICLE_TAG_LABELS, CLUSTER_GUIDANCE, EXECUTIVE_BIO, TOPICS, TOPIC_BY_SLUG, UI
 from ebook_content import EBOOK, EBOOK_COPY
 from ebook_catalog import EBOOKS, COLLECTION_COPY, COLLECTION_ID, COLLECTION_PATH, BOOK_TITLES, DELIVERY_LANGUAGES
-from mini_expert_content import MINI_EXPERT, MINI_EXPERT_COPY, MINI_EXPERT_PROMOTION
+from mini_expert_content import CLUB, CLUB_COPY, MINI_EXPERT, MINI_EXPERT_COPY, MINI_EXPERT_PROMOTION
 from commerce_content import FIVERR, FIVERR_COPY, BONUS_PATH, BONUS_COPY
 from growth_content import GROWTH_PATH, GROWTH_MODIFIED, GROWTH_COPY, PDF_COPY, TRACKS, TRACK_BY_BOOK, article_track
 
@@ -1663,6 +1663,7 @@ def render_resource(lang: str) -> str:
 def mini_expert_promotion(lang: str) -> str:
     c = MINI_EXPERT_COPY[lang]
     promo = MINI_EXPERT_PROMOTION[lang]
+    club = CLUB_COPY[lang]
     path = lang_url(lang, MINI_EXPERT["path"])
     identity = f'data-mini-expert-id="{MINI_EXPERT["id"]}" data-mini-expert-title="{esc(MINI_EXPERT["name"])}" data-hotmart-product-id="{MINI_EXPERT["hotmart_id"]}"'
     price = f'{MINI_EXPERT["price_label"]} <small>{esc(c["month"])}</small>'
@@ -1684,6 +1685,10 @@ def mini_expert_promotion(lang: str) -> str:
       <p class="offer-modal-price">{price}</p>
       <p class="offer-modal-bonus">{esc(promo['bonus'])}</p>
       <a class="button primary" href="{path}" data-mini-expert-link="introduction">{esc(c['discover'])} <span aria-hidden="true">&#8594;</span></a>
+      <a class="club-choice" href="{CLUB['url']}">
+        <span><strong>{esc(CLUB['name'])}</strong><small>{esc(club['short'])}</small></span>
+        <span>{CLUB['price_label']} {esc(c['month'])} <span aria-hidden="true">&#8594;</span></span>
+      </a>
       <button class="offer-continue" type="button" data-offer-close="continue_button">{esc(promo['continue'])}</button>
     </dialog>"""
 
@@ -1876,6 +1881,7 @@ def render_home(lang: str) -> str:
           </div>
         </div>
       </section>
+{club_feature(lang)}
 {mini_expert_feature(lang, 'home')}
 {fiverr_feature(lang, 'home')}
 {bonus_feature(lang)}
@@ -2239,9 +2245,10 @@ def render_ebook_catalog(lang: str) -> str:
   <body class="ebook-catalog" data-ebook-collection-id="{COLLECTION_ID}">
 {nav(lang, COLLECTION_PATH)}
     <main class="ebook-main">
-      <section class="ebook-catalog-heading"><div class="ebook-catalog-inner"><p class="eyebrow">{esc(c['label'])}</p><h1>{esc(c['modal_title'])}</h1><p>{esc(c['intro'])}</p><p class="ebook-language">{esc(c['language'])}</p><nav class="commerce-sections" aria-label="{esc(c['label'])}"><a href="#ebooks">eBooks</a><a href="#ai-agent">{esc(UI[lang]['ai_agent'])}</a><a href="#consulting">Fiverr</a><a href="{lang_url(lang, BONUS_PATH)}" data-bonus-link="catalog">{esc(BONUS_COPY[lang]['cta'])} &#8594;</a></nav></div></section>
+      <section class="ebook-catalog-heading"><div class="ebook-catalog-inner"><p class="eyebrow">{esc(c['label'])}</p><h1>{esc(c['modal_title'])}</h1><p>{esc(c['intro'])}</p><p class="ebook-language">{esc(c['language'])}</p><nav class="commerce-sections" aria-label="{esc(c['label'])}"><a href="#ebooks">eBooks</a><a href="#cx-clube">{esc(CLUB['name'])}</a><a href="#ai-agent">{esc(UI[lang]['ai_agent'])}</a><a href="#consulting">Fiverr</a><a href="{lang_url(lang, BONUS_PATH)}" data-bonus-link="catalog">{esc(BONUS_COPY[lang]['cta'])} &#8594;</a></nav></div></section>
 {resource_feature(lang, 'catalog')}
       <section class="ebook-catalog-products" id="ebooks" aria-label="{esc(c['label'])}"><div class="ebook-product-grid">{ebook_cards(lang, EBOOKS, 'catalog')}</div><p class="ebook-catalog-note">{esc(c['note'])}</p></section>
+{club_feature(lang)}
 {mini_expert_feature(lang, 'catalog')}
 {fiverr_feature(lang, 'catalog')}
 {bonus_feature(lang)}
@@ -2251,6 +2258,18 @@ def render_ebook_catalog(lang: str) -> str:
   </body>
 </html>
 """
+
+
+def club_feature(lang: str) -> str:
+    c = CLUB_COPY[lang]
+    return f"""      <section class="club-feature" id="cx-clube" aria-labelledby="club-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">{esc(c['label'])}</p><h2 id="club-title">{esc(CLUB['name'])}</h2>
+            <p>{esc(c['summary'])}</p></div>
+          <div><p class="mini-expert-price">{CLUB['price_label']} <small>{esc(MINI_EXPERT_COPY[lang]['month'])}</small></p>
+            <a class="button primary" href="{CLUB['url']}">{esc(c['cta'])} <span aria-hidden="true">&#8594;</span></a></div>
+        </div>
+      </section>"""
 
 
 def mini_expert_feature(lang: str, placement: str) -> str:
@@ -2279,8 +2298,25 @@ def render_mini_expert(lang: str) -> str:
 {nav(lang, MINI_EXPERT['path'])}
     <main class="ebook-main mini-expert-main">
       <section class="mini-expert-heading" aria-labelledby="mini-expert-title"><div class="mini-expert-inner">
-        <p class="eyebrow">{esc(c['label'])}</p><h1 id="mini-expert-title">{esc(c['heading'])}</h1><p class="mini-expert-intro">{esc(c['intro'])}</p><p>{esc(c['summary'])}</p>
+        <p class="eyebrow">{esc(c['label'])}</p><h1 id="mini-expert-title">{esc(c['heading'])}</h1><p>{esc(c['summary'])}</p>
       </div></section>
+      <section class="metric-example" aria-labelledby="example-title">
+        <div class="mini-expert-inner">
+          <div><p class="eyebrow">{esc(c['example'])}</p>
+            <h2 id="example-title">{esc(c['question'])}</h2>
+            <p>{esc(c['explanation'])}</p><p>{esc(c['next'])}</p>
+          </div>
+          <div class="metric-calculation">
+            <div class="metric-queues">
+              <span>{esc(c['queues'][0])}<strong><span id="calls-a">900</span> × 4 min</strong></span>
+              <span>{esc(c['queues'][1])}<strong><span id="calls-b">100</span> × 10 min</strong></span>
+            </div>
+            <input type="range" id="call-mix" min="0" max="1000" step="50" value="900" aria-label="{esc(c['distribution'])}" hidden />
+            <div class="metric-result"><label for="handle-time">{esc(c['result'])}</label>
+              <output for="call-mix" id="handle-time">4 min 36 s</output></div>
+          </div>
+        </div>
+      </section>
       <section class="mini-expert-offer" aria-label="{esc(c['label'])}"><div class="mini-expert-offer-inner">
         <img src="{MINI_EXPERT['cover']}" alt="{esc(c['heading'])} - Luiz Terra" width="1080" height="1080" fetchpriority="high" />
         <div><p class="mini-expert-price">{MINI_EXPERT['price_label']} <small>{esc(c['month'])}</small></p><p class="mini-expert-language">{esc(c['language'])}</p>
@@ -2288,6 +2324,7 @@ def render_mini_expert(lang: str) -> str:
           <p class="mini-expert-note">{esc(c['terms'])}</p>
         </div>
       </div></section>
+{club_feature(lang)}
       <section class="mini-expert-benefits"><div class="mini-expert-inner"><h2>{esc(c['benefits_title'])}</h2><div class="mini-expert-benefit-grid">{benefits}</div></div></section>
       <section class="mini-expert-limits"><div class="mini-expert-inner"><h2>{esc(c['limits_title'])}</h2><p>{esc(c['limits'])}</p><p>{esc(c['privacy'])}</p></div></section>
       <section class="mini-expert-faq"><div class="mini-expert-inner"><h2>{esc(c['faq_title'])}</h2><div class="faq-list ebook-faq">{faq}</div><a class="mini-expert-books" href="{lang_url(lang, COLLECTION_PATH)}">{esc(c['books'])} <span aria-hidden="true">&#8594;</span></a></div></section>
@@ -2488,7 +2525,9 @@ def build_sitemap() -> None:
 
     def sitemap_url(lang: str, path: str) -> str:
         updated = DATE_MODIFIED
-        if path in (COLLECTION_PATH, GROWTH_PATH):
+        if path == COLLECTION_PATH:
+            updated = max(GROWTH_MODIFIED, MINI_EXPERT["modified"])
+        elif path == GROWTH_PATH:
             updated = GROWTH_MODIFIED
         elif path == MINI_EXPERT["path"]:
             updated = MINI_EXPERT["modified"]

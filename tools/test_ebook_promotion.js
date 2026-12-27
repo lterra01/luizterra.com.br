@@ -24,8 +24,7 @@ function runPromotion({ seen = false, blocked = false, landing = false, catalog 
     open = false;
     showModal() { this.open = true; }
     close() { if (this.open) { this.open = false; this.dispatch("close"); } }
-    querySelector() { return introduction; }
-    querySelectorAll() { return [closeButton, continueButton]; }
+    querySelectorAll(selector) { return selector === "a" ? [introduction, club] : [closeButton, continueButton]; }
     getBoundingClientRect() { return { left: 100, top: 100, right: 500, bottom: 500 }; }
   }
   const identity = collection ? { ebookCollectionId: "cx-na-pratica" } : { ebookId: productId, ebookTitle: productTitle };
@@ -43,6 +42,7 @@ function runPromotion({ seen = false, blocked = false, landing = false, catalog 
   const checkout = new Element({ ...identity, ebookCheckout: "hero" });
   const announcement = new Element({ ...product, miniExpertLink: "announcement" });
   const introduction = new Element({ ...product, miniExpertLink: "introduction" });
+  const club = new Element();
   const related = new Element({ ...identity, ebookPlacement: "related" });
   const key = "luiz-terra-mini-expert-introduced-v1";
   const storage = new Map([["luiz-terra-ebook-collection-v1-introduced", "1"]]);
@@ -85,7 +85,7 @@ function runPromotion({ seen = false, blocked = false, landing = false, catalog 
   };
   vm.runInNewContext(source, context);
   flushTimers();
-  return { dialog, closeButton, continueButton, checkout, announcement, introduction, related, storage, events, key, products, observers };
+  return { dialog, closeButton, continueButton, checkout, announcement, introduction, club, related, storage, events, key, products, observers };
 }
 
 const names = state => state.events.map(event => event[1]);
@@ -116,6 +116,13 @@ test("offer CTA preserves native navigation without logging a site choice", () =
     assert.deepEqual(names(state), options.analytics === false || options.hostname ? [] : ["mini_expert_introduction_view", "mini_expert_landing_click"]);
     if (!options.hostname && options.analytics !== false) assert.equal(state.events[1][2].placement, "introduction");
   }
+});
+
+test("choosing the separate club does not count as Mini Expert interest or dismissal", () => {
+  const state = runPromotion();
+  state.club.dispatch("click");
+  assert.equal(state.dialog.open, false);
+  assert.deepEqual(names(state), ["mini_expert_introduction_view"]);
 });
 
 test("continue, close, Escape and backdrop each record one site choice", () => {

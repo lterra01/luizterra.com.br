@@ -6,7 +6,7 @@ const { test } = require("node:test");
 
 const source = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
 
-function run({ hostname = "www.luizterra.com.br", analytics = true, landing = true, observe = true } = {}) {
+function run({ hostname = "www.luizterra.com.br", analytics = true, landing = true, observe = true, example = {} } = {}) {
   class Element {
     constructor(dataset = {}) { this.dataset = dataset; this.events = {}; }
     addEventListener(name, fn) { this.events[name] = fn; }
@@ -24,7 +24,7 @@ function run({ hostname = "www.luizterra.com.br", analytics = true, landing = tr
   }
   const events = [];
   const document = {
-    querySelector: (s) => s === "body.mini-expert-landing" && landing ? identity : null,
+    querySelector: (s) => s === "body.mini-expert-landing" && landing ? identity : example[s] || null,
     querySelectorAll(s) {
       if (s === "[data-mini-expert-link]") return [link];
       if (s === "[data-mini-expert-checkout]") return [checkout];
@@ -41,6 +41,22 @@ function run({ hostname = "www.luizterra.com.br", analytics = true, landing = tr
   });
   return { events, checkout, link, feature, observer: observers.find(o => o.targets.includes(feature)) };
 }
+
+test("queue mix weights handle time locally without creating new events", () => {
+  const slider = { value: "900", max: "1000", hidden: true, addEventListener(name, fn) { this[name] = fn; } };
+  const example = { "#call-mix": slider, "#calls-a": {}, "#calls-b": {}, "#handle-time": {} };
+  const state = run({ example });
+  assert.equal(slider.hidden, false);
+  assert.equal(example["#handle-time"].textContent, "4 min 36 s");
+  for (const [volume, expected] of [[500, "7 min 0 s"], [0, "10 min 0 s"], [1000, "4 min 0 s"]]) {
+    slider.value = String(volume);
+    slider.input();
+    assert.equal(example["#calls-a"].textContent, volume);
+    assert.equal(example["#calls-b"].textContent, 1000 - volume);
+    assert.equal(example["#handle-time"].textContent, expected);
+  }
+  assert.deepEqual(state.events.map(e => e[1]), ["mini_expert_landing_view"]);
+});
 
 test("Mini Expert intent is separate from ebooks, revenue and purchase events", () => {
   const state = run();

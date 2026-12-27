@@ -204,6 +204,25 @@ document.querySelectorAll("[data-mini-expert-checkout]").forEach((link) => {
 });
 const miniExpertLanding = document.querySelector("body.mini-expert-landing");
 if (miniExpertLanding) recordMiniExpertEvent("mini_expert_landing_view", "landing", miniExpertLanding);
+
+const callMix = document.querySelector("#call-mix");
+if (callMix) {
+  const countA = document.querySelector("#calls-a");
+  const countB = document.querySelector("#calls-b");
+  const handleTime = document.querySelector("#handle-time");
+  const updateExample = () => {
+    const callsA = Number(callMix.value);
+    const callsB = Number(callMix.max) - callsA;
+    const seconds = Math.round((callsA * 4 + callsB * 10) * 60 / Number(callMix.max));
+    countA.textContent = callsA;
+    countB.textContent = callsB;
+    handleTime.textContent = Math.floor(seconds / 60) + " min " + (seconds % 60) + " s";
+  };
+  updateExample();
+  callMix.addEventListener("input", updateExample);
+  callMix.hidden = false;
+}
+
 const miniExpertProducts = document.querySelectorAll("[data-mini-expert-product]");
 if (miniExpertProducts.length && "IntersectionObserver" in window) {
   const seen = new WeakSet();
@@ -342,9 +361,11 @@ if (typeof HTMLDialogElement !== "undefined" && miniExpertIntroduction instanceo
     });
   };
 
-  miniExpertIntroduction.querySelector("[data-mini-expert-link='introduction']").addEventListener("click", () => {
-    decided = true;
-    miniExpertIntroduction.close();
+  miniExpertIntroduction.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      decided = true;
+      miniExpertIntroduction.close();
+    });
   });
 
   miniExpertIntroduction.querySelectorAll("[data-offer-close]").forEach((button) => {
